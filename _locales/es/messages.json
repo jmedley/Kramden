@@ -51,7 +51,7 @@
         "message": "Ingresa un puesto de trabajo"
     },
     "pageHelpBannerText": {
-        "message": "Job Search Monitor analiza tu bandeja de entrada de Gmail en busca de ofertas de empleo de los remitentes indicados en la sección \"Remitentes rastreados\" y las filtra según los puestos de trabajo que te interesan. Se muestra un empleo si su título contiene alguna de las palabras de tus puestos rastreados. La coincidencia no distingue entre mayúsculas y minúsculas. Por ejemplo, \"ingeniero de software\" también coincide con \"Ingeniero de Software Senior\"."
+        "message": "Para usar Job Search Monitor, necesitas estar suscrito a correos periódicos de uno o más de los sitios de búsqueda de empleo que aparecen en Remitentes rastreados. (Consulta la parte inferior de la página.) Para extraer ofertas de empleo, necesitas configurar puestos de trabajo. Agrega un puesto, o parte de él, en el cuadro \"Agregar un puesto de trabajo\" y haz clic en \"Agregar\". La coincidencia no distingue entre mayúsculas y minúsculas. Por ejemplo, \"ingeniero de software\" también coincide con \"Ingeniero de Software Senior\"."
     },
     "noSubscriptionsHelpBannerText": {
         "message": "Aún no tienes suscripciones. Suscríbete a un correo de alguna de las empresas que aparecen en \"Remitentes rastreados\" para empezar a ver ofertas de empleo de tu bandeja de entrada de Gmail."
