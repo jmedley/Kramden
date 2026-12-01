@@ -4,9 +4,10 @@
   without the express written permission of the author.
 */
 
-import SenderData from '../extensionutils/data.js';
+import SenderData, { HelpBanner } from '../extensionutils/data.js';
 
 const senderData = new SenderData();
+const helpBanner = new HelpBanner();
 
 const defaultSenders = [
     { sender: 'Builtin', address: ['builtin.com'] },
@@ -21,7 +22,10 @@ const defaultSenders = [
     { sender: 'ZipRecruiter', address: ['ziprecruiter.com'] }
 ];
 
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+    if (reason === 'update') {
+        await helpBanner.show();
+    }
     for (let sender of defaultSenders) {
         await senderData.add(sender);
     }
