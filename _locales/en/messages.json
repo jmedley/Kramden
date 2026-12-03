@@ -188,9 +188,6 @@
     "removeJobTitleAriaLabel": {
         "message": "Remove selected job title"
     },
-    "reportBugLinkText": {
-        "message": "Report a bug"
-    },
     "retrievingJobsText": {
         "message": "Retrieving jobs"
     },
@@ -257,5 +254,11 @@
     },
     "descendingText": {
         "message": "descending"
+    },
+    "reportProblemLinkText": {
+        "message": "Report a problem"
+    },
+    "makeSuggestionLinkText": {
+        "message": "Make a suggestion"
     }
 }
