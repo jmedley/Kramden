@@ -36,7 +36,9 @@
     "vitest-chrome": "^0.1.0"
   },
   "dependencies": {
-    "archiver": "^8.0.0"
+    "archiver": "^8.0.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "livekit-client": "^2.26.2"
   },
   "config": {
     "builddir": "/home/jmedley/repos/Kramden/build"

@@ -31,6 +31,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import webpack from 'webpack';
 import { ZipArchive } from 'archiver';
+import CopyPlugin from 'copy-webpack-plugin';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -84,10 +85,13 @@ function getManifest(buildType) {
  * reference raw modules under ../extensionutils and ../scripts) and inject a
  * single module script pointing at the webpack bundle that sits next to it.
  */
-function rewriteHtml(html, bundleName) {
+function rewriteHtml(html, bundleNames) {
+    const tags = [].concat(bundleNames)
+        .map((name) => `  <script type="module" src="${name}"></script>\n`)
+        .join('');
     return html
         .replace(/[ \t]*<script\b[^>]*\bsrc=["'][^"']*["'][^>]*><\/script>\r?\n?/gi, '')
-        .replace(/<\/body>/i, `  <script type="module" src="${bundleName}"></script>\n</body>`);
+        .replace(/<\/body>/i, () => `${tags}</body>`);
 }
 
 function walkFiles(dir, base = dir) {
@@ -122,6 +126,7 @@ function runWebpack(buildType, outDir) {
             'scripts/background': './scripts/background.js',
             'popup/popup': './popup/popup.js',
             'options/options': './options/options.js',
+            'options/livekit': './options/livekit.js',
         },
         output: {
             path: outDir,
@@ -144,6 +149,19 @@ function runWebpack(buildType, outDir) {
             splitChunks: false,
             runtimeChunk: false,
         },
+        plugins: [
+            // Copy the options page into the bundle output, rewritten to load
+            // the webpack bundle instead of raw modules.
+            new CopyPlugin({
+                patterns: [
+                    {
+                        from: 'options/options.html',
+                        to: 'options/options.html',
+                        transform: (content) => rewriteHtml(content.toString('utf8'), ['options.js', 'livekit.js']),
+                    },
+                ],
+            }),
+        ],
         performance: { hints: false },
         stats: 'errors-warnings',
     };
@@ -199,14 +217,11 @@ async function buildExtension(buildType = 'test') {
         archive.file(full, { name: rel });
     }
 
-    // HTML pages, rewritten to load the bundle instead of raw modules
+    // popup HTML, rewritten to load the bundle instead of raw modules
+    // (options.html is handled by CopyPlugin in the webpack config)
     archive.append(
         rewriteHtml(fs.readFileSync(path.join(__dirname, 'popup/popup.html'), 'utf8'), 'popup.js'),
         { name: 'popup/popup.html' }
-    );
-    archive.append(
-        rewriteHtml(fs.readFileSync(path.join(__dirname, 'options/options.html'), 'utf8'), 'options.js'),
-        { name: 'options/options.html' }
     );
 
     // Stylesheets (referenced relatively by the HTML pages)
