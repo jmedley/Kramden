@@ -1,4 +1,4 @@
-import { Room, RoomEvent, TokenSource, Track } from 'livekit-client';
+import { Room, RoomEvent, TokenSource, Track, RpcError } from 'livekit-client';
 
 // Paste your Token server ID from LiveKit Cloud Project Settings
 const TOKEN_SERVER_ID = 'jobsearchmonitor-2gr1ga';
@@ -46,6 +46,20 @@ connectBtn.addEventListener('click', async () => {
         console.error('Failed to connect to LiveKit:', err);
         connectBtn.disabled = false;
     }
+
+    room.localParticipant.registerRpcMethod('greet', async (data) => {
+        // const name = data?.name ?? 'Joe';
+
+        console.log(`Received greet request with name.`);
+
+        if (!data.payload) {
+            // Throw RpcError to send a custom error code and message back to the caller
+            throw new RpcError(1, 'Payload cannot be empty');
+        }
+
+        return `Hello, ${name}!`;
+    });
+
 });
 
 disconnectBtn.addEventListener('click', async () => {
